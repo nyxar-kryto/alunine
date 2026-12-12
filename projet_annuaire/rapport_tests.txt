@@ -1,0 +1,33 @@
+=== TESTS DE CONNEXION ===
+REUSSI  L01 Connexion d'un ancien étudiant actif
+REUSSI  L02 Connexion de l'administrateur
+REUSSI  L03 Nom et email en majuscules acceptés
+REUSSI  L04 Mot de passe incorrect refusé
+REUSSI  L05 Email inconnu refusé
+REUSSI  L06 Nom incorrect refusé
+REUSSI  L07 Compte en attente de validation refusé
+REUSSI  L08 Compte rejeté refusé
+REUSSI  L09 Compte désactivé refusé
+REUSSI  L10 Champs vides refusés
+REUSSI  L11 Injection SQL à la connexion refusée
+REUSSI  L12 Blocage après 5 échecs
+REUSSI  L13 Session reconnue par le serveur après connexion
+Résultat : 13/13 tests réussis
+
+=== TESTS D'INSCRIPTION ===
+REUSSI  I01 Inscription valide acceptée
+REUSSI  I02 Le nouveau compte reste en attente de validation
+REUSSI  I03 Identifiant permanent déjà utilisé refusé
+REUSSI  I04 Email déjà utilisé refusé
+REUSSI  I05 Mot de passe sans majuscule ni chiffre refusé
+REUSSI  I06 Mot de passe trop court refusé
+REUSSI  I07 Email invalide refusé
+REUSSI  I08 Champ obligatoire manquant refusé
+REUSSI  I09 Consentement absent refusé
+REUSSI  I10 Filière inconnue refusée
+REUSSI  I11 Promotion inconnue refusée
+REUSSI  I12 Diplôme inconnu refusé
+REUSSI  I13 Nom trop long refusé
+REUSSI  I14 Injection SQL dans le nom neutralisée
+ECHEC   I15 Requête sans jeton de sécurité (CSRF) refusée
+Résultat : 14/15 tests réussis

@@ -1,0 +1,86 @@
+================================================================
+ ANNUAIRE DES ANCIENS - MAN  |  GUIDE D'INSTALLATION (WampServer)
+================================================================
+
+CE DONT VOUS AVEZ BESOIN
+  - WampServer installé (icône VERTE dans la barre des tâches = tout est démarré)
+  - Python installé (https://www.python.org, cocher "Add Python to PATH")
+  - VS Code (ou l'invite de commandes Windows)
+
+----------------------------------------------------------------
+ÉTAPE 1 - Mettre le projet au bon endroit
+----------------------------------------------------------------
+  Copiez le dossier "projet_annuaire" dans :   C:\wamp\www\
+  (WampServer 64 bits : C:\wamp64\www\)
+  Résultat attendu : le fichier C:\wamp\www\projet_annuaire\index.html existe.
+
+----------------------------------------------------------------
+ÉTAPE 2 - Démarrer WampServer
+----------------------------------------------------------------
+  Lancez WampServer et attendez que l'icône devienne VERTE.
+  (Orange ou rouge = un service n'est pas démarré : clic gauche sur l'icône > "Redémarrer les services")
+
+----------------------------------------------------------------
+ÉTAPE 3 - Ouvrir un terminal dans le dossier du projet
+----------------------------------------------------------------
+  Dans VS Code : Fichier > Ouvrir le dossier > C:\wamp\www\projet_annuaire
+  puis menu Terminal > Nouveau terminal.
+
+----------------------------------------------------------------
+ÉTAPE 4 - Installer le connecteur MySQL pour Python (une seule fois)
+----------------------------------------------------------------
+  Tapez :     pip install mysql-connector-python
+
+----------------------------------------------------------------
+ÉTAPE 5 - Créer la base ET les étudiants de test (UNE seule commande)
+----------------------------------------------------------------
+  Tapez :     python database\installer_tout.py
+
+  Résultat attendu à la fin : "INSTALLATION TERMINÉE" avec les comptes de test.
+  Vous pouvez relancer cette commande quand vous voulez : elle remet tout à zéro.
+  (Ne PAS importer donnees_test.sql dans phpMyAdmin : l'étape 5 le fait déjà.)
+
+----------------------------------------------------------------
+ÉTAPE 6 - Ouvrir le site
+----------------------------------------------------------------
+  Dans Chrome ou Edge :   http://localhost/projet_annuaire/
+  NE PAS double-cliquer sur index.html et NE PAS utiliser "Go Live" : le site ne fonctionnerait pas.
+
+----------------------------------------------------------------
+COMPTES POUR SE CONNECTER (les 4 champs sont obligatoires)
+----------------------------------------------------------------
+  Rôle                 Nom             Prénom    Email                       Mot de passe
+  Administrateur       Administrateur  MAN       admin@gmail.com             Admin2026!
+  Ancien étudiant      Diallo          Moussa    moussa.diallo@gmail.com     Test2026A
+  Ancien étudiant      Coulibaly       Serge     serge.coulibaly@gmail.com   Test2026A
+  Ancien étudiant      Koné            Awa       awa.kone@gmail.com          Test2026A
+  Attention : "Nom" = nom de famille, "Prénom" = prénom (ne pas les inverser).
+  Les 32 étudiants de test ont tous le mot de passe Test2026A et l'email prenom.nom@gmail.com
+  (adresses fictives : aucun email n'est envoyé).
+  Pour voir tous les noms : phpMyAdmin > base annuaire_uiya > table ancien_etudiant.
+
+----------------------------------------------------------------
+LANCER LES TESTS AUTOMATIQUES (13 de connexion + 15 d'inscription)
+----------------------------------------------------------------
+  Dans le terminal :     python tests\lancer_tests.py
+  Le résultat s'affiche avec REUSSI / ECHEC et un fichier rapport_tests.txt est créé.
+
+----------------------------------------------------------------
+SI ÇA NE MARCHE PAS
+----------------------------------------------------------------
+  "pip" ou "python" n'est pas reconnu
+      -> Python n'est pas installé ou "Add Python to PATH" n'était pas coché : réinstallez Python.
+         Essayez aussi "py" à la place de "python".
+  "CONNEXION À MYSQL IMPOSSIBLE"
+      -> WampServer n'est pas vert, ou le mot de passe de root n'est pas vide.
+  Le site affiche "Serveur injoignable"
+      -> Vous n'êtes pas passé par http://localhost/projet_annuaire/ (voir étape 6).
+  Le site affiche "Erreur serveur"
+      -> Clic gauche sur l'icône WAMP > PHP > Extensions PHP > cochez php_pdo_mysql, puis redémarrez WAMP.
+  "Nom, prénom, adresse email ou mot de passe incorrect"
+      -> Vérifiez l'ordre Nom / Prénom, l'email complet et le mot de passe (majuscules comprises).
+  Un compte est refusé avec "en attente", "rejeté" ou "désactivé"
+      -> C'est normal pour 7 comptes de test (ils servent à tester ces cas). Prenez-en un autre.
+  Après 5 mauvais mots de passe : "Trop de tentatives"
+      -> Attendez 15 minutes ou relancez l'étape 5.
+  Si votre MySQL a un mot de passe root : copiez backend\config.php en backend\config.local.php et adaptez-le.
